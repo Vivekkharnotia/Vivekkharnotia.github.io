@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An 'agentic build' personal portfolio for an AI/ML engineer: a dark page where a swarm of coloured AI agent cursors wakes up, draws blue blueprint selection boxes and assembles each section live, ending in a hero with a giant orange PORTFOLIO word behind a cut-out portrait. Visitors can open his resume and scroll through projects, skills, experience, about and a contact form while the agents keep building. It resembles a Figma-style multiplayer canvas turned into a developer portfolio.">
 <meta name="description" content="Vivek Kharnotia: AI/ML engineer building RAG systems, computer vision models and the Docker, AWS and CI/CD pipelines that ship them.">
 <meta property="og:type" content="website"><meta property="og:title" content="Vivek Kharnotia: AI/ML Engineer">
-<meta property="og:description" content="RAG systems, computer vision and production ML. See the projects, the live demo and the resume.">
+<meta property="og:description" content="RAG systems, computer vision and production ML. See the projects, try ChatPDF live, and read the resume.">
 <meta property="og:url" content="https://vivekkharnotia.github.io/"><meta property="og:image" content="https://vivekkharnotia.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vivekkharnotia.github.io/og.jpg">
 <link rel="artifact-thumbnail" href="og.jpg">
@@ -435,7 +435,7 @@ const COLS=['#3ee08f','#8f7bff','#ffd23f','#3fb8ff','#ff5fa2','#ff8a3d'];
 
 /* ---------- content ---------- */
 const projects=[
- {t:'ChatPDF',sub:'PDF Chat Dashboard · RAG · 2026',repo:'ChatPDF',feat:true,
+ {t:'ChatPDF',sub:'PDF Chat Dashboard · RAG · 2026',repo:'ChatPDF',feat:true,live:'https://vivek-chatpdf.streamlit.app',
   lead:'Upload PDFs in English or Arabic, including scans and tables, and chat with them. Every answer is grounded in your documents and cites the document and page.',
   stats:[['95.9%','answers correct'],['100%','citations on the right page'],['100%','unanswerable questions refused']],
   fx:['PyMuPDF extraction, OCR for scans','Tables kept as Markdown','Structure-aware chunks','BGE-M3 multilingual embeddings','FAISS dense search, optional BM25 fusion','Optional bge-reranker-v2-m3 rerank','Evidence floor: says “not found”','Streamed answers with citations','Saved index survives restarts','Export chat to Markdown or PDF','Evaluated on 69 labelled questions in CI'],
@@ -464,7 +464,7 @@ const visual=p=>{
  </div><figure class="shot lg"><img src="lib-login.jpg" alt="Library System login screen" loading="lazy" width="420" height="476"><figcaption>Real login screen</figcaption></figure></div><p class="mono" style="margin:0">Steps 1–4 illustrate the app's QR issue flow (sample data).</p>`;
  return ''};
 const card=(p,i)=>{const n=String(i+1).padStart(2,'0'),gh=`https://github.com/Vivekkharnotia/${encodeURIComponent(p.repo)}`;
- const head=`<div class="meta"><span class="n">${n}</span><a class="repo" href="${gh}" target="_blank" rel="noopener">View code ↗</a></div><div><h3 class="h">${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div></div>`;
+ const head=`<div class="meta"><span class="n">${n}</span><span>${p.live?`<a class="repo" href="${p.live}" target="_blank" rel="noopener" style="color:var(--or);margin-right:14px">Try it live ↗</a>`:''}<a class="repo" href="${gh}" target="_blank" rel="noopener">View code ↗</a></span></div><div><h3 class="h">${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div></div>`;
  const stats=p.stats?`<div class="mstats">${p.stats.map(s=>`<div>${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('')}</div>`:'';
  const chips=`<div class="chips">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
  if(p.feat)return `<article class="card feat b" data-l="card · project ${n} · featured">
