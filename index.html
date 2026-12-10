@@ -437,8 +437,8 @@ const COLS=['#3ee08f','#8f7bff','#ffd23f','#3fb8ff','#ff5fa2','#ff8a3d'];
 const projects=[
  {t:'ChatPDF',sub:'PDF Chat Dashboard · RAG · 2026',repo:'ChatPDF',feat:true,
   lead:'Upload PDFs in English or Arabic, including scans and tables, and chat with them. Every answer is grounded in your documents and cites the document and page.',
-  stats:[['5','LLM backends'],['2','languages'],['3','Python files']],
-  fx:['PyMuPDF extraction, OCR for scans','Tables kept as Markdown','Structure-aware chunks','BGE-M3 multilingual embeddings','FAISS + BM25 fused with RRF','Optional cross-encoder rerank','Evidence floor: says “not found”','Streamed answers with citations','Saved index survives restarts','Export chat to Markdown or PDF'],
+  stats:[['100%','right page in top 6'],['97.6%','citations correct'],['5','LLM backends']],
+  fx:['PyMuPDF extraction, OCR for scans','Tables kept as Markdown','Structure-aware chunks','BGE-M3 multilingual embeddings','FAISS + BM25 fused with RRF','Optional cross-encoder rerank','Evidence floor: says “not found”','Streamed answers with citations','Saved index survives restarts','Export chat to Markdown or PDF','Evaluated on 53 labelled questions in CI'],
   note:'No LangChain, no LlamaIndex. Runs fully offline with Ollama.',
   stack:['Python','Streamlit','FAISS','BM25','BGE-M3','Ollama','Groq']},
  {t:'MaskNet',sub:'CNN over noisy data · Apr 2026',repo:'FaceMask-Detection-with-noised-images',vis:'lab',
