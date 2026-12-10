@@ -551,10 +551,14 @@ const links=$$('.nav a');const spy=new IntersectionObserver(es=>es.forEach(e=>{i
 ['home','work','toolbox','experience','about','contact'].forEach(id=>spy.observe(document.getElementById(id)));
 
 /* ---------- contact form ---------- */
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim(),em=$('#fe').value.trim(),s=$('#sent');
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,n=$('#fn').value.trim(),m=$('#fm').value.trim(),em=$('#fe').value.trim(),s=$('#sent'),btn=f.querySelector('button[type=submit]');
  if(!n||!m||!/^\S+@\S+\.\S+$/.test(em)){s.textContent='Please fill in your name, a valid email and a message.';s.classList.add('show');return}
- const href='mailto:vivekkharnotia123@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n— '+n+' ('+em+')');
- s.innerHTML='Thanks, '+esc(n)+'! <a id="ml" href="'+href+'">Open it in your email app</a> to send, or write to vivekkharnotia123@gmail.com.';s.classList.add('show')});
+ btn.disabled=true;const old=btn.textContent;btn.textContent='Sending…';
+ try{const r=await fetch('https://formspree.io/f/mdezajya',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'Portfolio enquiry from '+n})});
+  if(!r.ok)throw new Error('bad status');s.textContent='Thanks, '+n+'! Your message is on its way. I usually reply within a day.';f.reset()}
+ catch(err){const href='mailto:vivekkharnotia123@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n— '+n+' ('+em+')');
+  s.innerHTML='Could not send from here. <a href="'+href+'">Open it in your email app</a>, or write to vivekkharnotia123@gmail.com.'}
+ btn.disabled=false;btn.textContent=old;s.classList.add('show')});
 
 addEventListener('resize',()=>{if(agentsOn)roam()});
 
