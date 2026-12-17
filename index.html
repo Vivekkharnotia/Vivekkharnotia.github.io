@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vivek Kharnotia — AI/ML Engineer</title>
 <meta name="claude:search" content="An 'agentic build' personal portfolio for an AI/ML engineer: a dark page where a swarm of coloured AI agent cursors wakes up, draws blue blueprint selection boxes and assembles each section live, ending in a hero with a giant orange PORTFOLIO word behind a cut-out portrait. Visitors can open his resume and scroll through projects, skills, experience, about and a contact form while the agents keep building. It resembles a Figma-style multiplayer canvas turned into a developer portfolio.">
-<meta name="description" content="Vivek Kharnotia: AI/ML engineer building RAG systems, computer vision models and the Docker, AWS and CI/CD pipelines that ship them.">
+<meta name="description" content="Vivek Kharnotia: AI/ML engineer building RAG systems, self-healing MLOps pipelines with AI agents, computer vision models and the CI/CD that ships them.">
 <meta property="og:type" content="website"><meta property="og:title" content="Vivek Kharnotia: AI/ML Engineer">
-<meta property="og:description" content="RAG systems, computer vision and production ML. See the projects, try ChatPDF live, and read the resume.">
+<meta property="og:description" content="RAG systems, self-healing MLOps with AI agents, and computer vision. Try FraudPilot and ChatPDF live, and read the resume.">
 <meta property="og:url" content="https://vivekkharnotia.github.io/"><meta property="og:image" content="https://vivekkharnotia.github.io/og-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vivekkharnotia.github.io/og-v2.jpg">
 <link rel="artifact-thumbnail" href="og.jpg">
@@ -114,14 +114,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <p class="hello b" data-l="p · greeting">Hello, I'm</p>
       <h1 class="h name b" data-l="h1 · name">Vivek<br>Kharnotia<span class="o">.</span></h1>
       <p class="h role b" data-l="h2 · role">AI/ML Engineer<br>&amp; LLM builder</p>
-      <p class="blurb b" data-l="p · bio">I build end-to-end AI systems: RAG platforms, real-time vision models, and the Docker and CI/CD pipelines that ship them live.</p>
+      <p class="blurb b" data-l="p · bio">I build end-to-end AI systems: RAG platforms, self-healing MLOps pipelines with AI agents, real-time vision models, and the CI/CD that ships them live.</p>
       <div class="b" data-l="button · cta" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn p" href="#work">View my work →</a><a class="btn rs-open" href="Vivek-Kharnotia-Resume.pdf">Resume</a></div>
       <p class="mono where b" data-l="meta · location">Based in India · Open to AI/ML roles</p>
     </div>
     <div></div>
     <div class="side">
       <div class="b" data-l="stat"><span class="cnt" data-to="97">0</span><small>% model accuracy</small></div>
-      <div class="b" data-l="stat"><span class="cnt" data-to="2" data-pad="2">00</span><small>live demos</small></div>
+      <div class="b" data-l="stat"><span class="cnt" data-to="3" data-pad="2">00</span><small>live demos</small></div>
       <div class="b" data-l="stat"><span class="cnt" data-to="2" data-pad="2">00</span><small>internships</small></div>
     </div>
   </div>
@@ -145,7 +145,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .card.feat .txt{display:flex;flex-direction:column;gap:14px}
 .media{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
-.media video{width:100%;height:100%;object-fit:cover;display:block}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}a.play{text-decoration:none}
 .play{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--or);color:#020e10;font:600 14px Inter,sans-serif;cursor:pointer}
 .rec{position:absolute;top:10px;left:10px;font:500 11px "JetBrains Mono",monospace;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:4px;display:flex;gap:6px;align-items:center}.rec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blk 1.2s infinite}@keyframes blk{50%{opacity:.2}}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:0;padding:0;list-style:none;color:#cfcdc7;font-size:14px}.fx li{margin:0;padding-left:16px;position:relative}.fx li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--or)}
@@ -195,8 +195,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="wrap">
     <div class="head">
       <div><p class="eb b" data-l="label">Selected work</p><h2 class="h b" data-l="h2 · section">Work that<br><span class="o">ships.</span></h2></div>
-      <div><p class="b" data-l="p · intro">Production-style builds: a RAG app that cites its sources, a vision model that holds up on noisy footage, and a service that deploys itself through a gated pipeline. Two are live: try them below.</p>
-        <div class="trio b" data-l="stats"><div><span class="cnt" data-to="4" data-pad="2">00</span>.<small>projects</small></div><div><span class="cnt" data-to="2" data-pad="2">00</span>.<small>internships</small></div><div><span class="cnt" data-to="97">0</span>.<small>% accuracy</small></div></div></div>
+      <div><p class="b" data-l="p · intro">Production-style builds: a fraud model that diagnoses and fixes itself with an AI agent, a RAG app that cites its sources, a vision model that holds up on noisy footage, and a service that deploys itself through a gated pipeline. Three are live: try them below.</p>
+        <div class="trio b" data-l="stats"><div><span class="cnt" data-to="5" data-pad="2">00</span>.<small>projects</small></div><div><span class="cnt" data-to="2" data-pad="2">00</span>.<small>internships</small></div><div><span class="cnt" data-to="97">0</span>.<small>% accuracy</small></div></div></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -435,6 +435,13 @@ const COLS=['#3ee08f','#8f7bff','#ffd23f','#3fb8ff','#ff5fa2','#ff8a3d'];
 
 /* ---------- content ---------- */
 const projects=[
+ {t:'FraudPilot',sub:'Self-healing fraud detection · MLOps + AI agent · 2026',repo:'fraudpilot',feat:true,live:'https://fraudpilot.onrender.com',
+  media:'fraudpilot-demo.gif',alt:'FraudPilot live demo: payments are scored, the monitor raises an alert and the AI agent diagnoses the cause',
+  lead:'A payment fraud model that watches itself. When fraud changes or a data feed breaks, the monitor raises an alert, an AI agent works out why, and an approved GitHub issue retrains or rolls back the model. A new model ships only if it beats the old one.',
+  stats:[['25→88%','new fraud caught after a self-healing retrain'],['27/27','agent diagnoses correct, vs 12/27 for a rule'],['0.997','ROC-AUC, with reasons on every flag']],
+  fx:['MLflow tracking and a DVC pipeline','Promotion gate: worse models never ship','Evidently drift and data-quality checks','LangGraph agent with read-only MCP tools','Human approval through GitHub issue labels','Automatic retrain or rollback in GitHub Actions','Plain-English reasons for each flagged payment','Prometheus metrics and a Grafana dashboard','Kubernetes: 0 failed requests in a rolling update','Live 3D demo and an interactive API page'],
+  note:'Every number comes from a real run on GitHub, linked in the README.',
+  stack:['Python','scikit-learn','MLflow','DVC','Evidently','LangGraph','MCP','FastAPI','Docker','Kubernetes','GitHub Actions']},
  {t:'ChatPDF',sub:'PDF Chat Dashboard · RAG · 2026',repo:'ChatPDF',feat:true,live:'https://vivek-chatpdf.streamlit.app',
   lead:'Upload PDFs in English or Arabic, including scans and tables, and chat with them. Every answer is grounded in your documents and cites the document and page.',
   stats:[['95.9%','answers correct'],['100%','citations on the right page'],['100%','unanswerable questions refused']],
@@ -469,7 +476,8 @@ const card=(p,i)=>{const n=String(i+1).padStart(2,'0'),gh=`https://github.com/Vi
  const stats=p.stats?`<div class="mstats">${p.stats.map(s=>`<div>${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('')}</div>`:'';
  const chips=`<div class="chips">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
  if(p.feat)return `<article class="card feat b" data-l="card · project ${n} · featured">
-  <div class="media"><video id="pv" src="chatpdf-demo.mp4" poster="chatpdf-poster.jpg" muted loop playsinline preload="metadata" aria-label="Demo of ChatPDF answering questions with citations"></video><span class="rec"><i></i>real demo · 45s</span><button class="play" type="button" id="open">▶ Watch full demo</button></div>
+  ${p.media?`<div class="media" style="aspect-ratio:900/428"><img src="${p.media}" alt="${esc(p.alt)}" loading="lazy" width="900" height="428"><span class="rec"><i></i>real demo · live site</span><a class="play" href="${p.live}" target="_blank" rel="noopener">▶ Try it live</a></div>`
+  :`<div class="media"><video id="pv" src="chatpdf-demo.mp4" poster="chatpdf-poster.jpg" muted loop playsinline preload="metadata" aria-label="Demo of ChatPDF answering questions with citations"></video><span class="rec"><i></i>real demo · 45s</span><button class="play" type="button" id="open">▶ Watch full demo</button></div>`}
   <div class="txt">${head}<p style="margin:0;color:#cfcdc7">${esc(p.lead)}</p>${stats}<ul class="fx">${p.fx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mono" style="margin:0">${esc(p.note)}</p>${chips}</div></article>`;
  return `<article class="card b" data-l="card · project ${n}">${head}${visual(p)}${stats}<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${chips}</article>`};
 $('#grid').innerHTML=`<svg width="0" height="0" style="position:absolute"><filter id="mb"><feGaussianBlur stdDeviation="3 0"/></filter><filter id="nz"><feTurbulence baseFrequency=".9" numOctaves="1" result="t"/><feColorMatrix in="t" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="a"><feFuncA type="table" tableValues="0 .45"/></feComponentTransfer><feComposite in="a" in2="SourceGraphic" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter></svg>`+projects.map(card).join('');
@@ -502,11 +510,11 @@ if(RM){script.forEach(([pre,txt,cls])=>tl2.insertAdjacentHTML('beforeend',`<div 
 else{typeT();setInterval(()=>{steps.forEach((x,k)=>x.classList.toggle('on',k<=pstep));pstep=(pstep+1)%(steps.length+1)},900)}
 
 const C2=['#3ee08f','#8f7bff','#ffd23f','#3fb8ff','#ff5fa2','#ff8a3d'];
-const rings=[{r:'23%',t:'38s',cls:'',items:['Python','C++','RAG','LLMs']},{r:'34%',t:'56s',cls:'r2',items:['TensorFlow','FAISS','OpenCV','Docker','BM25']},{r:'45%',t:'80s',cls:'',items:['Keras','Flask','Render','Streamlit','Ollama','GitHub Actions']}];
+const rings=[{r:'23%',t:'38s',cls:'',items:['Python','C++','RAG','LLMs']},{r:'34%',t:'56s',cls:'r2',items:['TensorFlow','FAISS','OpenCV','Docker','BM25']},{r:'45%',t:'80s',cls:'',items:['Keras','MLflow','LangGraph','Kubernetes','Ollama','GitHub Actions']}];
 $('#orbit').insertAdjacentHTML('beforeend',rings.map((g,gi)=>`<div class="oring ${g.cls}" style="width:calc(${g.r} * 2);height:calc(${g.r} * 2);--t:${g.t}">${g.items.map((x,k)=>`<div class="chip2" style="--a:${Math.round(360/g.items.length*k+gi*25)}deg;--r:var(--rr);"><span><b style="background:${C2[(k+gi*2)%C2.length]}"></b>${esc(x)}</span></div>`).join('')}</div>`).join(''));
 const orbitEl=$('#orbit');const sizeOrbit=()=>{const w=orbitEl.clientWidth;orbitEl.querySelectorAll('.oring').forEach((el,i)=>el.style.setProperty('--rr',(w*parseFloat(rings[i].r)/100)+'px'))};new ResizeObserver(sizeOrbit).observe(orbitEl);sizeOrbit();
 const ic={code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',brain:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2"/><path d="M7.5 7.3l3 1.7M16.5 7.3l-3 1.7M12 12v4"/>',spark:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',rocket:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.5"/>'};
-const groups=[['GenAI & LLMs','spark',['RAG','LLMs','Ollama','Embeddings','FAISS','BM25','Reranking'],true],['ML & deep learning','brain',['TensorFlow','Keras','Scikit-learn','CNNs','NLP']],['Vision & data','eye',['OpenCV','NumPy','Pandas','PyMuPDF']],['Languages','code',['Python','C++','C']],['Deploy & tools','rocket',['Flask','Docker','GitHub Actions','Render','Trivy','AWS EC2','Streamlit','Git']]];
+const groups=[['GenAI & LLMs','spark',['RAG','LLMs','Ollama','Embeddings','FAISS','BM25','Reranking'],true],['MLOps & AI agents','rocket',['MLflow','DVC','Evidently','LangGraph','MCP','Kubernetes','Prometheus','Grafana'],true],['ML & deep learning','brain',['TensorFlow','Keras','Scikit-learn','CNNs','NLP']],['Vision & data','eye',['OpenCV','NumPy','Pandas','PyMuPDF']],['Languages','code',['Python','C++','C']],['Deploy & tools','rocket',['Flask','Docker','GitHub Actions','Render','Trivy','AWS EC2','Streamlit','Git']]];
 $('#gcards').innerHTML=groups.map(g=>`<div class="gc b zoom${g[3]?' wide':''}" data-l="card · ${esc(g[0])}"><div class="ic"><svg viewBox="0 0 24 24">${ic[g[1]]}</svg></div><h3>${esc(g[0])}</h3><div class="pills">${g[2].map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const xp=[['2026','Certifications','Udemy · HackerRank','AWS Cloud Practitioner (CLF-C02) course and HackerRank Problem Solving.','Certified','#ffd23f'],
  ['2025','M.Tech, AI & Machine Learning','Lovely Professional University','Deep learning, NLP and LLM systems.','Study','#8f7bff'],
