@@ -145,7 +145,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .card.feat .txt{display:flex;flex-direction:column;gap:14px}
 .media{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
-.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}a.play{text-decoration:none}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}a.play{text-decoration:none}.flcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fbox{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:rgba(255,255,255,.015)}
+.flab{margin:0 0 10px;font:500 11.5px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.02em}
+.fbox .chips{margin-top:0}
+.fflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fflow i{font-style:normal;color:var(--mute);font-size:12px}.fflow span{font:500 12px "JetBrains Mono",monospace;padding:5px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute);transition:.3s}.fflow span.on{border-color:var(--or);color:var(--ink);background:rgba(25,195,230,.12)}
+.cbar{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:10px;font-size:13px;color:#cfcdc7;margin:6px 0}
+.cbar i{height:10px;border-radius:99px;background:#1a1a1e;overflow:hidden;display:block}
+.cbar b{display:block;height:100%;width:0;border-radius:99px;background:var(--or);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cbar:first-of-type b{background:#55555c}
+.card.in .cbar b,.cbar b.go{width:var(--w)}
+.cbar em{font:600 13px "JetBrains Mono",monospace;font-style:normal;color:var(--ink);text-align:right}
+.ftiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ftiles div{border:1px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center}
+.ftiles b{display:block;font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1;color:var(--or)}
+.ftiles span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+@media(max-width:900px){.flcol{display:contents}.card.feat .media{order:1}.card.feat .txt{order:2}.card.feat .fbox{order:3}}
+@media(max-width:520px){.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cbar{grid-template-columns:80px 1fr 46px}}
 .play{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--or);color:#020e10;font:600 14px Inter,sans-serif;cursor:pointer}
 .rec{position:absolute;top:10px;left:10px;font:500 11px "JetBrains Mono",monospace;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:4px;display:flex;gap:6px;align-items:center}.rec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blk 1.2s infinite}@keyframes blk{50%{opacity:.2}}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:0;padding:0;list-style:none;color:#cfcdc7;font-size:14px}.fx li{margin:0;padding-left:16px;position:relative}.fx li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--or)}
@@ -436,13 +452,18 @@ const COLS=['#3ee08f','#8f7bff','#ffd23f','#3fb8ff','#ff5fa2','#ff8a3d'];
 /* ---------- content ---------- */
 const projects=[
  {t:'FraudPilot',sub:'Self-healing fraud detection · MLOps + AI agent · 2026',repo:'fraudpilot',feat:true,live:'https://fraudpilot.onrender.com',
-  media:'fraudpilot-demo.gif',alt:'FraudPilot live demo: payments are scored, the monitor raises an alert and the AI agent diagnoses the cause',
+  media:'fraudpilot-demo.gif',
+  flowT:'The self-healing loop',flow:['Score','Monitor','Diagnose','Approve','Heal'],
+  bars:[{t:'New fraud caught, before and after a self-healing retrain',rows:[['Before',25,'25%'],['After',88,'88%']]},
+        {t:'Incidents diagnosed correctly, out of 27 test cases',rows:[['Simple rule',44,'12/27'],['AI agent',100,'27/27']]}],alt:'FraudPilot live demo: payments are scored, the monitor raises an alert and the AI agent diagnoses the cause',
   lead:'A payment fraud model that watches itself. When fraud changes or a data feed breaks, the monitor raises an alert, an AI agent works out why, and an approved GitHub issue retrains or rolls back the model. A new model ships only if it beats the old one.',
   stats:[['25→88%','new fraud caught after a self-healing retrain'],['27/27','agent diagnoses correct, vs 12/27 for a rule'],['0.997','ROC-AUC, with reasons on every flag']],
   fx:['MLflow tracking and a DVC pipeline','Promotion gate: worse models never ship','Evidently drift and data-quality checks','LangGraph agent with read-only MCP tools','Human approval through GitHub issue labels','Automatic retrain or rollback in GitHub Actions','Plain-English reasons for each flagged payment','Prometheus metrics and a Grafana dashboard','Kubernetes: 0 failed requests in a rolling update','Live 3D demo and an interactive API page'],
   note:'Every number comes from a real run on GitHub, linked in the README.',
   stack:['Python','scikit-learn','MLflow','DVC','Evidently','LangGraph','MCP','FastAPI','Docker','Kubernetes','GitHub Actions']},
  {t:'ChatPDF',sub:'PDF Chat Dashboard · RAG · 2026',repo:'ChatPDF',feat:true,live:'https://vivek-chatpdf.streamlit.app',
+  flowT:'How a question gets answered',flow:['PDF','Extract','Chunk','Embed','Search','Rerank','Cite'],
+  tilesT:'Reads the PDFs that break other apps',tiles:[['EN','English text'],['AR','Arabic text'],['OCR','Scanned pages'],['TBL','Tables']],
   lead:'Upload PDFs in English or Arabic, including scans and tables, and chat with them. Every answer is grounded in your documents and cites the document and page.',
   stats:[['95.9%','answers correct'],['100%','citations on the right page'],['100%','unanswerable questions refused']],
   fx:['PyMuPDF extraction, OCR for scans','Tables kept as Markdown','Structure-aware chunks','BGE-M3 multilingual embeddings','FAISS dense search, optional BM25 fusion','Optional bge-reranker-v2-m3 rerank','Evidence floor: says “not found”','Streamed answers with citations','Saved index survives restarts','Export chat to Markdown or PDF','Evaluated on 69 labelled questions in CI'],
@@ -471,18 +492,33 @@ const visual=p=>{
   <div class="st" data-s="3"><b>4</b><div class="ui hist"><div><span>book</span>Clean Code</div><div><span>issueDate</span>today</div><div><span>returnDate</span>null</div></div><small>Added to history/</small></div>
  </div><figure class="shot lg"><img src="lib-login.jpg" alt="Library System login screen" loading="lazy" width="420" height="476"><figcaption>Real login screen</figcaption></figure></div><p class="mono" style="margin:0">Steps 1–4 illustrate the app's QR issue flow (sample data).</p>`;
  return ''};
+const extras=(p,chips)=>{
+ const box=(t,inner)=>`<div class="fbox"><p class="flab">${esc(t)}</p>${inner}</div>`;
+ let h='';
+ if(p.flow)h+=box(p.flowT,`<div class="fflow" aria-label="${esc(p.flowT)}">${p.flow.map((s,i)=>`${i?'<i aria-hidden="true">→</i>':''}<span>${esc(s)}</span>`).join('')}</div>`);
+ if(p.bars)h+=p.bars.map(g=>box(g.t,g.rows.map(r=>`<div class="cbar"><span>${esc(r[0])}</span><i><b style="--w:${r[1]}%"></b></i><em>${esc(r[2])}</em></div>`).join(''))).join('');
+ if(p.tiles)h+=box(p.tilesT,`<div class="ftiles">${p.tiles.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>`);
+ if(p.back)h+=box(p.backT,`<div class="pipe">${p.back.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`);
+ return h+box('Built with',chips)};
 const card=(p,i)=>{const n=String(i+1).padStart(2,'0'),gh=`https://github.com/Vivekkharnotia/${encodeURIComponent(p.repo)}`;
  const head=`<div class="meta"><span class="n">${n}</span><span>${p.live?`<a class="repo" href="${p.live}" target="_blank" rel="noopener" style="color:var(--or);margin-right:14px">Try it live ↗</a>`:''}<a class="repo" href="${gh}" target="_blank" rel="noopener">View code ↗</a></span></div><div><h3 class="h">${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div></div>`;
  const stats=p.stats?`<div class="mstats">${p.stats.map(s=>`<div>${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('')}</div>`:'';
  const chips=`<div class="chips">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
- if(p.feat)return `<article class="card feat b" data-l="card · project ${n} · featured">
+ if(p.feat)return `<article class="card feat b" data-l="card · project ${n} · featured"><div class="flcol">
   ${p.media?`<div class="media" style="aspect-ratio:900/428"><img src="${p.media}" alt="${esc(p.alt)}" loading="lazy" width="900" height="428"><span class="rec"><i></i>real demo · live site</span><a class="play" href="${p.live}" target="_blank" rel="noopener">▶ Try it live</a></div>`
   :`<div class="media"><video id="pv" src="chatpdf-demo.mp4" poster="chatpdf-poster.jpg" muted loop playsinline preload="metadata" aria-label="Demo of ChatPDF answering questions with citations"></video><span class="rec"><i></i>real demo · 45s</span><button class="play" type="button" id="open">▶ Watch full demo</button></div>`}
-  <div class="txt">${head}<p style="margin:0;color:#cfcdc7">${esc(p.lead)}</p>${stats}<ul class="fx">${p.fx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mono" style="margin:0">${esc(p.note)}</p>${chips}</div></article>`;
+  ${extras(p,chips)}</div>
+  <div class="txt">${head}<p style="margin:0;color:#cfcdc7">${esc(p.lead)}</p>${stats}<ul class="fx">${p.fx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mono" style="margin:0">${esc(p.note)}</p></div></article>`;
  return `<article class="card b" data-l="card · project ${n}">${head}${visual(p)}${stats}<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${chips}</article>`};
 $('#grid').innerHTML=`<svg width="0" height="0" style="position:absolute"><filter id="mb"><feGaussianBlur stdDeviation="3 0"/></filter><filter id="nz"><feTurbulence baseFrequency=".9" numOctaves="1" result="t"/><feColorMatrix in="t" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="a"><feFuncA type="table" tableValues="0 .45"/></feComponentTransfer><feComposite in="a" in2="SourceGraphic" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter></svg>`+projects.map(card).join('');
 
 /* featured video: play when visible, full demo in a modal */
+/* featured cards: fill bars when seen, step through the flow */
+{const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.cbar b').forEach(b=>b.classList.add('go'));bio.unobserve(e.target)}}),{threshold:.3});
+ document.querySelectorAll('.flcol').forEach(el=>bio.observe(el));
+ document.querySelectorAll('.fflow').forEach(f=>{const s=[...f.querySelectorAll('span')];let k=0;
+  const tick=()=>{s.forEach((x,i)=>x.classList.toggle('on',i===k));k=(k+1)%s.length};tick();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,1100)})}
 const pv=$('#pv'),modal=$('#modal'),mv=$('#mvid');
 if(pv&&!RM){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pv.play().catch(()=>{});else pv.pause()}),{threshold:.35}).observe(pv)}
 const closeM=()=>{modal.classList.remove('show');mv.pause()};
